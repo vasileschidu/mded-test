@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intelligence Map</title>
+    <link
+      rel="preconnect"
+      href="https://api.fontshare.com"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/css?f%5B%5D=switzer@400,500,600,700&display=swap"
+    />
+    <style>
+      body.v2-light .sankey-light-theme {
+        color: #0f172a;
+      }
+
+      body.v2-light .sankey-light-theme svg text {
+        fill: #0f172a;
+      }
+    </style>
+    <script type="module" crossorigin src="./dist/assets/index-DW8qhYNL.js"></script>
+    <link rel="stylesheet" crossorigin href="./dist/assets/index-rLw7oTrO.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      (function () {
+        function setStyles(node, styles) {
+          if (!node) return
+          Object.assign(node.style, styles)
+        }
+
+        function applyV2LightTheme() {
+          document.body.classList.toggle('v2-light', window.location.hash === '#v2')
+
+          const labels = Array.from(document.querySelectorAll('p, div, span'))
+          const label = labels.find((node) => node.textContent && node.textContent.trim() === 'V2 · Policy Sankey')
+          if (!label) return
+
+          const header = label.closest('header')
+          const shell = header && header.parentElement && header.parentElement.parentElement
+          if (!shell) return
+
+          shell.classList.add('sankey-light-theme')
+          setStyles(shell, {
+            background: '#f7f8fa',
+            borderColor: 'rgba(15, 23, 42, 0.08)',
+            color: '#0f172a',
+          })
+
+          const shellOverlay = shell.querySelector(':scope > div > .absolute.inset-0')
+          setStyles(shellOverlay, {
+            background:
+              'radial-gradient(circle at top, rgba(59,130,246,0.16), transparent 34%), radial-gradient(circle at 80% 20%, rgba(168,85,247,0.14), transparent 26%)',
+          })
+
+          setStyles(header, {
+            borderColor: 'rgba(15, 23, 42, 0.08)',
+          })
+
+          setStyles(label, {
+            color: '#64748b',
+          })
+
+          const description = header.querySelector('p.mt-5')
+          setStyles(description, {
+            color: '#475569',
+          })
+
+          const chips = header.querySelectorAll('.rounded-full')
+          chips.forEach((chip) => {
+            setStyles(chip, {
+              background: 'rgba(255, 255, 255, 0.82)',
+              borderColor: 'rgba(15, 23, 42, 0.08)',
+              color: '#475569',
+              boxShadow: '0 8px 24px -18px rgba(15, 23, 42, 0.3)',
+            })
+          })
+
+          const main = shell.querySelector('main')
+          const flowRoot = main && main.firstElementChild
+          setStyles(flowRoot, {
+            background: '#ffffff',
+            borderColor: 'rgba(15, 23, 42, 0.08)',
+            boxShadow: '0 32px 120px -64px rgba(15, 23, 42, 0.28)',
+          })
+
+          const flowOverlay = flowRoot && flowRoot.querySelector(':scope > .absolute.inset-0')
+          setStyles(flowOverlay, {
+            background:
+              'radial-gradient(circle at top left, rgba(59,130,246,0.14), transparent 30%), radial-gradient(circle at 80% 20%, rgba(34,197,94,0.12), transparent 28%)',
+          })
+
+          const chartLabels = flowRoot ? flowRoot.querySelectorAll('svg text') : []
+          chartLabels.forEach((text) => {
+            setStyles(text, {
+              fill: '#0f172a',
+            })
+          })
+
+          const chartRects = flowRoot ? flowRoot.querySelectorAll('svg rect[stroke="#ffffff"]') : []
+          chartRects.forEach((rect) => {
+            rect.setAttribute('stroke', 'rgba(15,23,42,0.16)')
+          })
+
+          const tooltip = flowRoot ? flowRoot.querySelector('.absolute.z-20') : null
+          setStyles(tooltip, {
+            background: 'rgba(255,255,255,0.96)',
+            color: '#0f172a',
+            borderColor: 'rgba(15, 23, 42, 0.08)',
+            boxShadow: '0 24px 60px -32px rgba(15, 23, 42, 0.4)',
+          })
+
+          if (tooltip) {
+            const tooltipText = tooltip.querySelector('.mt-2')
+            setStyles(tooltipText, {
+              color: '#475569',
+            })
+          }
+        }
+
+        const observer = new MutationObserver(() => {
+          if (window.location.hash === '#v2') {
+            applyV2LightTheme()
+          }
+        })
+
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        })
+
+        window.addEventListener('hashchange', applyV2LightTheme)
+        window.addEventListener('load', applyV2LightTheme)
+        applyV2LightTheme()
+      })()
+    </script>
+  </body>
+</html>
